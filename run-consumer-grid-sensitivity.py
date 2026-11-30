@@ -39,7 +39,10 @@ SENSITIVITY_FIELDS = (
     "run-id", "year", "latitude", "longitude", "soil_row", "soil_col", "climate_row", "climate_col",
     "AbBiom", "Yield", "DOY-3", "DOY-4", "DOY-5", "DOY-6", "DOY-7",
     "HeatRed", "Irrigation", "Evapotranspiration", "SumNUp",
-    "NLeach", "PercolationRate", "SOC", "PeaAbBiom", "PeaTotBiomN"
+    "NLeach", "WDrain", "SOC-avg3", "SOC-sum3",
+    "TraDef", "NDef",
+    "NLeach-yearly", "WDrain-yearly", "SOC-yearly",
+    "PeaAbBiom", "PeaTotBiomN"
 )
 
 
@@ -86,16 +89,30 @@ def sensitivity_rows(msg):
     years = defaultdict(dict)
     for (cm_count, year), values in create_output(msg).items():
         if cm_count is None:
-            years[year].update(NLeach=values["NLeach-yearly"], PercolationRate=values["WDrain-yearly"],
-                               SOC=values["SOC-yearly"])
+            years[year].update({
+                "NLeach-yearly": values["NLeach-yearly"],
+                "WDrain-yearly": values["WDrain-yearly"],
+                "SOC-yearly": values["SOC-yearly"]
+            })
             continue
 
         species = values["Crop"].partition("/")[0].casefold()
         if species == "tomato":
-            years[year].update(AbBiom=values["AbBiom"], Yield=values["Yield"],
-                               HeatRed=values["HeatRed"], Irrigation=values["Irrig"],
-                               Evapotranspiration=values["Evapotranspiration"], SumNUp=values["SumNUp"])
-            years[year].update({field: values[field] for field in values if field.startswith("DOY-")})
+            years[year].update({
+                "AbBiom": values["AbBiom"],
+                "Yield": values["Yield"],
+                "HeatRed": values["HeatRed"],
+                "Irrigation": values["Irrig"],
+                "Evapotranspiration": values["Evapotranspiration"],
+                "SumNUp": values["SumNUp"],
+                "NLeach": values["NLeach"],
+                "WDrain": values["WDrain"],
+                "SOC-avg3": values["SOC-avg3"],
+                "SOC-sum3": values["SOC-sum3"],
+                "TraDef": values["TraDef"],
+                "NDef": values["NDef"]
+            })
+            years[year].update({field: value for field, value in values.items() if field.startswith("DOY-")})
         elif species == "field pea":
             years[year].update(PeaAbBiom=values["AbBiom"], PeaTotBiomN=values["TotBiomN"])
 
