@@ -57,7 +57,9 @@
 				["Evapotranspiration", "SUM"],
 				["AtmCO2", "AVG"],
 				["HeatRed", "MIN"],
-				["FrostRed", "MIN"]
+				["FrostRed", "MIN"],
+				["TraDef", "MIN"],
+				["NDef", "MIN"]
 
 			],
 
