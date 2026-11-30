@@ -90,7 +90,7 @@ def write_row_to_grids(row_col_data, row, ncols, header, path_to_output_dir, pat
         # "AbBiom": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
         # "Yield": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
         # "NLeach": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
-        "NLeach-yearly": {"section": "yearly", "data": make_dict_nparr(), "cast-to": "float", "digits": 2},
+        # "NLeach-yearly": {"section": "yearly", "data": make_dict_nparr(), "cast-to": "float", "digits": 2},
         # "WDrain": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
         # "WDrain-yearly": {"section": "yearly", "data": make_dict_nparr(), "cast-to": "float", "digits": 2},
         # "SumNUp": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
@@ -102,6 +102,7 @@ def write_row_to_grids(row_col_data, row, ncols, header, path_to_output_dir, pat
         # "Evapotranspiration": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
         # "HeatRed": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
         # "FrostRed": {"data": make_dict_nparr(), "cast-to": "float", "digits": 2},
+        "Mineral-N": {"section": "yearly", "data": make_dict_nparr(), "cast-to": "float", "digits": 2},
 
 
         # "DOY-3": {"data": make_dict_nparr(), "cast-to": "int", "digits": 0},
