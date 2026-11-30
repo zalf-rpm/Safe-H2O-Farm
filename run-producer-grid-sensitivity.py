@@ -61,6 +61,7 @@ IRRIGATION_COLUMNS = {"AutomaticIrrigationThreshold": "threshold", "AutomaticIrr
 SOIL_COLUMNS = {"SOM_FastDecCoeffStandard", "SOM_SlowDecCoeffStandard"}
 SENSITIVITY_COLUMNS = {
     "CriticalTemperatureHeatStress", "LimitingTemperatureHeatStress", "PartBiologicalNFixation",
+    "MaxAssimilationRate",
     *STAGE_COLUMNS, *IRRIGATION_COLUMNS, *SOIL_COLUMNS,
 }
 
@@ -116,7 +117,7 @@ def apply_sensitivity_override(env, override):
             if species_name != "tomato":
                 continue
             has_tomato = True
-            if name == "CriticalTemperatureHeatStress":
+            if name in {"CriticalTemperatureHeatStress", "MaxAssimilationRate"}:
                 set_parameter(cultivar, name, value)
                 applied = True
             elif name == "LimitingTemperatureHeatStress":
